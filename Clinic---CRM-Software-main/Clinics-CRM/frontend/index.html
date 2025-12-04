@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumonex Agency - Welcome</title>
+  <script>
+    // Redirect to signup page
+    window.location.href = "signup.html";
+  </script>
+</head>
+<body>
+  <p>Redirecting to signup page...</p>
+</body>
+</html>
+
+    const loginForm = document.getElementById("loginForm");
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const clinicId = document.getElementById("clinicId").value.trim();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const errorMessage = document.getElementById("error-message");
+
+      try {
+        const res = await fetch("https://clinics-crm.onrender.com/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ clinicId, username, password }),
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          localStorage.setItem("loggedIn", "true");
+          localStorage.setItem("clinicId", data.clinicId);
+          localStorage.setItem("username", username);
+          window.location.href = "dashboard.html";
+        } else {
+          errorMessage.innerText = data.message || "Login failed";
+        }
+      } catch (error) {
+        errorMessage.innerText = "Server connection error";
+      }
+    });
+
+    document.getElementById("resetPassword").addEventListener("click", () => {
+      alert("Password reset link will be sent to your registered email.");
+    });
+  </script>
+</body>
+</html>
